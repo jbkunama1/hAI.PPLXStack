@@ -1,0 +1,29 @@
+services:
+  pplx-terminal:
+    image: ghcr.io/jbkunama1/hai.pplxstack:main
+    container_name: hAI.PPLXStack
+    environment:
+      # ttyd Basic-Auth: leave TTYD_PASSWORD empty to disable login prompt
+      TTYD_USER: ${TTYD_USER:-admin}
+      TTYD_PASSWORD: ${TTYD_PASSWORD:-}
+      # What the web terminal starts (default: bash; "perplexity" = direct TUI)
+      TTYD_CMD: ${TTYD_CMD:-bash}
+      # Optional: start "perplexity connect" in the background if already signed in
+      PPLX_AUTO_CONNECT: ${PPLX_AUTO_CONNECT:-false}
+      PPLX_DEVICE_NAME: ${PPLX_DEVICE_NAME:-hAI.PPLXStack}
+    ports:
+      - "8833:8833"
+    volumes:
+      - pplx-home:/home/pplx/.pplx
+      - pplx-workspace:/workspace
+    networks:
+      - highfishNetwork
+    restart: unless-stopped
+
+volumes:
+  pplx-home:
+  pplx-workspace:
+
+networks:
+  highfishNetwork:
+    external: true
