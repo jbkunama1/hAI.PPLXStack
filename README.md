@@ -10,6 +10,15 @@ Basiert auf dem Aufbau von hAI.GHCliSSH, nur mit der [Perplexity CLI](https://gi
 - Docker-Netzwerk `highfishNetwork` (extern, muss existieren)
 - Architektur: Linux x86_64 oder ARM64
 
+## Ports
+
+| Seite | Port |
+|---|---|
+| Host (extern) | `8844` |
+| Container (ttyd intern) | `8833` |
+
+Mapping in `docker-compose.yml`: `"8844:8833"`.
+
 ## Deploy mit Portainer
 
 1. Stacks -> Add stack -> Repository
@@ -29,7 +38,7 @@ Das GHCR-Image `ghcr.io/jbkunama1/hai.pplxstack:main` wird per GitHub Action geb
 
 ## Erster Login (einmalig)
 
-Die CLI nutzt den Perplexity-Account, keinen API-Key. Im Web-Terminal (`http://<host>:8833`):
+Die CLI nutzt den Perplexity-Account, keinen API-Key. Im Web-Terminal (`http://<host>:8844`):
 
 ```bash
 perplexity login --device-auth
@@ -55,7 +64,7 @@ Danach ist der Container in der Perplexity-Geräteliste auswählbar. Mit `PPLX_A
 
 ## Sicherheit
 
-- Port 8833 nicht ungeschützt ins Internet stellen: `TTYD_PASSWORD` setzen und/oder Reverse Proxy bzw. VPN nutzen. Das Terminal hat vollen Zugriff auf den Container.
+- Port 8844 nicht ungeschützt ins Internet stellen: `TTYD_PASSWORD` setzen und/oder Reverse Proxy bzw. VPN nutzen. Das Terminal hat vollen Zugriff auf den Container.
 - Sign-in-Tokens liegen als Datei im Volume `pplx-home`.
 - Der Installer ist das offizielle Script `https://releases.perplexity.ai/install.sh`; die CLI ist proprietär (Perplexity ToS).
 
