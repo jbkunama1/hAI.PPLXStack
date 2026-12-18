@@ -12,7 +12,8 @@ services:
       PPLX_AUTO_CONNECT: ${PPLX_AUTO_CONNECT:-false}
       PPLX_DEVICE_NAME: ${PPLX_DEVICE_NAME:-hAI.PPLXStack}
     ports:
-      - "8833:8833"
+      # host 8844 -> container 8833 (ttyd)
+      - "8844:8833"
     volumes:
       - pplx-home:/home/pplx/.pplx
       - pplx-workspace:/workspace
